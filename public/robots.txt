@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jerishm-portfolio.vercel.app/sitemap.xml
