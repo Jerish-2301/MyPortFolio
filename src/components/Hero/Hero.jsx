@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight, FiEye } from 'react-icons/fi';
 import { fadeInLeft, fadeInRight, fadeInUp, staggerContainer } from '../../utils/animations';
-import profileImg from '../../assets/images/profile.png';
 
 const techIcons = [
   { icon: '⚛️', label: 'React',    angle: 0   },
@@ -228,6 +227,7 @@ export default function Hero() {
               justifyContent: 'center',
               alignItems: 'center',
               position: 'relative',
+              minHeight: '380px',
             }}
           >
             {/* Orbiting Tech Icons */}
@@ -309,14 +309,15 @@ export default function Hero() {
               transition={{ delay: 0.3, duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
             >
               <img
-                src={profileImg}
+                src="/images/jerish-profile.png"
                 alt="Jerish M — Full Stack Developer"
                 style={{
                   width: '100%',
                   height: '100%',
                   borderRadius: '50%',
                   objectFit: 'cover',
-                  objectPosition: 'center top',
+                  objectPosition: 'center',
+                  display: 'block',
                   background: 'var(--bg-secondary)',
                 }}
                 loading="eager"

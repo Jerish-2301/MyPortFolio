@@ -138,18 +138,46 @@ export default function About() {
             viewport={viewportOptions}
             style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
           >
-            <h3
-              style={{
-                fontSize: '1.6rem',
-                fontWeight: 700,
-                fontFamily: 'Poppins, Inter, sans-serif',
-                color: 'var(--text-primary)',
-              }}
-            >
-              A Passionate Developer
-              <br />
-              <span className="gradient-text">Building the Future</span>
-            </h3>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  width: '88px',
+                  height: '88px',
+                  borderRadius: '50%',
+                  padding: '3px',
+                  background: 'var(--gradient-main)',
+                  boxShadow: '0 8px 24px rgba(59, 130, 246, 0.25)',
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src="/images/jerish-profile.png"
+                  alt="Jerish M"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    display: 'block',
+                    background: 'var(--bg-primary)',
+                  }}
+                />
+              </div>
+
+              <h3
+                style={{
+                  fontSize: '1.6rem',
+                  fontWeight: 700,
+                  fontFamily: 'Poppins, Inter, sans-serif',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                A Passionate Developer
+                <br />
+                <span className="gradient-text">Building the Future</span>
+              </h3>
+            </div>
 
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.9 }}>
               I'm <strong style={{ color: 'var(--text-primary)' }}>Jerish M</strong>, an Information Technology student
