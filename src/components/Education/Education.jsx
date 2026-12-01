@@ -27,7 +27,7 @@ const education = [
     type: 'school',
     degree: 'Higher Secondary Certificate (HSC)',
     department: 'Computer Science Group',
-    institution: 'St. Joseph\'s Higher Secondary School',
+    institution: 'St. Francis Xavier Higher Secondary School, Mankuzhy',
     location: 'Tamil Nadu',
     duration: '2020 – 2022',
     cgpa: 'Completed',
