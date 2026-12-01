@@ -13,7 +13,7 @@ function ProjectCard({ project, index }) {
       variants={fadeInUp}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{ position: 'relative' }}
+      style={{ position: 'relative', height: '100%' }}
     >
       <motion.div
         animate={{ y: hovered ? -12 : 0, scale: hovered ? 1.02 : 1 }}
@@ -25,6 +25,9 @@ function ProjectCard({ project, index }) {
           border: hovered ? `1px solid ${project.color}66` : '1px solid var(--glass-border)',
           boxShadow: hovered ? `0 20px 60px ${project.color}22, 0 0 0 1px ${project.color}22` : 'var(--glass-shadow)',
           transition: 'border 0.3s ease, box-shadow 0.3s ease',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
         }}
       >
         {/* Image */}
@@ -34,6 +37,7 @@ function ProjectCard({ project, index }) {
             height: '220px',
             overflow: 'hidden',
             background: 'var(--bg-tertiary)',
+            flexShrink: 0,
           }}
         >
           <img
@@ -43,6 +47,8 @@ function ProjectCard({ project, index }) {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
+              objectPosition: 'center',
+              display: 'block',
               transition: 'transform 0.4s ease',
               transform: hovered ? 'scale(1.06)' : 'scale(1)',
             }}
@@ -153,7 +159,7 @@ function ProjectCard({ project, index }) {
         </div>
 
         {/* Content */}
-        <div style={{ padding: '1.5rem' }}>
+        <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
           <h3
             style={{
               fontSize: '1.15rem',
@@ -200,11 +206,12 @@ function ProjectCard({ project, index }) {
           </div>
 
           {/* Bottom Links (visible when not hovered) */}
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', marginTop: 'auto' }}>
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${project.title} Live Demo`}
               className="btn btn-primary"
               style={{ flex: 1, justifyContent: 'center', padding: '0.6rem 1rem', fontSize: '0.85rem' }}
             >
@@ -214,6 +221,7 @@ function ProjectCard({ project, index }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${project.title} GitHub`}
               className="btn btn-secondary"
               style={{ flex: 1, justifyContent: 'center', padding: '0.6rem 1rem', fontSize: '0.85rem' }}
             >
@@ -253,7 +261,7 @@ export default function Projects() {
           viewport={viewportOptions}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             gap: '1.75rem',
           }}
         >

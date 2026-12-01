@@ -11,7 +11,7 @@ const education = [
     department: 'Information Technology',
     institution: 'Ponjesly College of Engineering',
     location: 'Nagercoil, Tamil Nadu',
-    duration: '2022 – 2026',
+    duration: '2023 – 2027',
     cgpa: '8.76 / 10',
     highlights: [
       'Specializing in Full Stack Web Development',
