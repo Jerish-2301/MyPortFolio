@@ -67,12 +67,14 @@ function ProjectCard({ project, index }) {
               alignItems: 'center',
               justifyContent: 'center',
               gap: '1rem',
+              pointerEvents: hovered ? 'auto' : 'none',
             }}
           >
             <motion.a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${project.title} Live Demo`}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               style={{
@@ -91,29 +93,32 @@ function ProjectCard({ project, index }) {
             >
               <FiExternalLink /> Live Demo
             </motion.a>
-            <motion.a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.6rem 1.2rem',
-                borderRadius: '50px',
-                background: 'rgba(0,0,0,0.6)',
-                color: '#fff',
-                fontWeight: 700,
-                fontSize: '0.85rem',
-                textDecoration: 'none',
-                fontFamily: 'Inter, sans-serif',
-                backdropFilter: 'blur(10px)',
-              }}
-            >
-              <FiGithub /> GitHub
-            </motion.a>
+            {project.githubUrl && project.githubUrl !== '#' && (
+              <motion.a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} GitHub`}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  padding: '0.6rem 1.2rem',
+                  borderRadius: '50px',
+                  background: 'rgba(0,0,0,0.6)',
+                  color: '#fff',
+                  fontWeight: 700,
+                  fontSize: '0.85rem',
+                  textDecoration: 'none',
+                  fontFamily: 'Inter, sans-serif',
+                  backdropFilter: 'blur(10px)',
+                }}
+              >
+                <FiGithub /> GitHub
+              </motion.a>
+            )}
           </motion.div>
 
           {/* Category badge on image */}
@@ -207,26 +212,32 @@ function ProjectCard({ project, index }) {
 
           {/* Bottom Links (visible when not hovered) */}
           <div style={{ display: 'flex', gap: '0.75rem', marginTop: 'auto' }}>
-            <a
+            <motion.a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.title} Live Demo`}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
               className="btn btn-primary"
-              style={{ flex: 1, justifyContent: 'center', padding: '0.6rem 1rem', fontSize: '0.85rem' }}
+              style={{ flex: 1, justifyContent: 'center', padding: '0.65rem 1rem', fontSize: '0.85rem' }}
             >
-              <FiExternalLink /> Demo
-            </a>
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} GitHub`}
-              className="btn btn-secondary"
-              style={{ flex: 1, justifyContent: 'center', padding: '0.6rem 1rem', fontSize: '0.85rem' }}
-            >
-              <FiGithub /> Code
-            </a>
+              <FiExternalLink /> Live Demo
+            </motion.a>
+            {project.githubUrl && project.githubUrl !== '#' && (
+              <motion.a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} GitHub`}
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                className="btn btn-secondary"
+                style={{ flex: 1, justifyContent: 'center', padding: '0.65rem 1rem', fontSize: '0.85rem' }}
+              >
+                <FiGithub /> Code
+              </motion.a>
+            )}
           </div>
         </div>
       </motion.div>
@@ -235,6 +246,8 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
+  const featuredProjects = projects.filter((project) => project.featured);
+
   return (
     <section id="projects" className="section" style={{ background: 'var(--bg-primary)' }}>
       <div className="container">
@@ -265,7 +278,7 @@ export default function Projects() {
             gap: '1.75rem',
           }}
         >
-          {projects.map((project, i) => (
+          {featuredProjects.map((project, i) => (
             <ProjectCard key={project.id} project={project} index={i} />
           ))}
         </motion.div>
